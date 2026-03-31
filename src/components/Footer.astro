@@ -1,0 +1,71 @@
+---
+const currentYear = new Date().getFullYear();
+
+const navLinks = [
+  { label: 'Inicio', href: '#inicio' },
+  { label: 'Productos', href: '#productos' },
+  { label: 'Nosotros', href: '#nosotros' },
+  { label: 'Contacto', href: '#contacto' },
+];
+---
+
+<footer class="bg-primary text-white/70">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 py-16 md:py-20">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8">
+      <!-- Brand -->
+      <div>
+        <a href="/" class="font-heading text-2xl md:text-3xl tracking-[0.3em] text-white font-light block mb-5">
+          NEUTRO
+        </a>
+        <p class="font-body text-sm font-light leading-relaxed max-w-xs">
+          Textiles premium para tu hogar. Diseño atemporal, materiales nobles, hechos en Buenos Aires.
+        </p>
+      </div>
+
+      <!-- Navigation -->
+      <div class="md:text-center">
+        <p class="font-body text-xs tracking-[0.3em] uppercase text-white/40 mb-6">Navegación</p>
+        <nav class="flex flex-col gap-3">
+          {navLinks.map((link) => (
+            <a href={link.href} class="font-body text-sm hover:text-white transition-colors duration-300">
+              {link.label}
+            </a>
+          ))}
+        </nav>
+      </div>
+
+      <!-- Social -->
+      <div class="md:text-right">
+        <p class="font-body text-xs tracking-[0.3em] uppercase text-white/40 mb-6">Seguinos</p>
+        <a
+          href="https://www.instagram.com/neutro.homedeco/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-3 font-body text-sm hover:text-white transition-colors duration-300 md:justify-end"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <rect x="2" y="2" width="20" height="20" rx="5" />
+            <circle cx="12" cy="12" r="4.5" />
+            <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" />
+          </svg>
+          @neutro.homedeco
+        </a>
+        <p class="font-body text-sm mt-4">
+          <a href="mailto:info@neutrohomedeco.com" class="hover:text-white transition-colors duration-300">
+            info@neutrohomedeco.com
+          </a>
+        </p>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="border-t border-white/10 mt-14 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="font-body text-xs text-white/30">
+        © {currentYear} Neutro Home Deco. Todos los derechos reservados.
+      </p>
+      <p class="font-body text-xs text-white/20">
+        Desarrollado por <a href="https://yzen.dev" target="_blank" rel="noopener noreferrer" class="text-white/30 hover:text-white/50 transition-colors duration-300">Yzen</a>
+      </p>
+    </div>
+  </div>
+</footer>

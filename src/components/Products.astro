@@ -1,0 +1,74 @@
+---
+const products = [
+  {
+    name: 'Sábanas Premium',
+    price: '89.900',
+    material: '100% Algodón',
+    gradient: 'from-warm/80 to-cream',
+  },
+  {
+    name: 'Cortinas Lino',
+    price: '64.500',
+    material: 'Lino Natural',
+    gradient: 'from-cream to-warm/50',
+  },
+  {
+    name: 'Almohadones Decorativos',
+    price: '28.900',
+    material: 'Lino y Algodón',
+    gradient: 'from-warm to-cream/70',
+  },
+  {
+    name: 'Mantas Tejidas',
+    price: '52.000',
+    material: 'Mezcla Lana',
+    gradient: 'from-cream/80 to-warm',
+  },
+  {
+    name: 'Cubrecamas',
+    price: '78.500',
+    material: 'Algodón Premium',
+    gradient: 'from-warm/60 to-cream',
+  },
+  {
+    name: 'Fundas Nórdicas',
+    price: '45.900',
+    material: 'Algodón Egipcio',
+    gradient: 'from-cream to-warm/80',
+  },
+];
+---
+
+<section id="productos" class="py-24 md:py-36 bg-white">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <!-- Section header -->
+    <div class="text-center mb-16 md:mb-24">
+      <p class="font-body text-xs tracking-[0.4em] uppercase text-primary/40 mb-4">Colección 2025</p>
+      <h2 class="font-heading text-4xl md:text-5xl lg:text-6xl font-light text-primary">Nuestra Colección</h2>
+    </div>
+
+    <!-- Product grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12 md:gap-y-16">
+      {products.map((product) => (
+        <article class="group cursor-pointer">
+          <!-- Image placeholder -->
+          <div class="relative aspect-[3/4] overflow-hidden mb-5 bg-gradient-to-br rounded-sm">
+            <div class:list={['absolute inset-0 bg-gradient-to-br transition-transform duration-700 group-hover:scale-105', product.gradient]}></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-16 h-16 border border-primary/10 rotate-45 transition-all duration-500 group-hover:rotate-[135deg] group-hover:scale-110"></div>
+            </div>
+            <!-- Hover overlay -->
+            <div class="absolute inset-0 bg-primary/0 group-hover:bg-primary/5 transition-colors duration-500"></div>
+          </div>
+
+          <!-- Product info -->
+          <div class="text-center">
+            <p class="font-body text-[11px] tracking-[0.2em] uppercase text-primary/40 mb-1">{product.material}</p>
+            <h3 class="font-heading text-xl md:text-2xl font-light text-primary mb-2">{product.name}</h3>
+            <p class="font-body text-sm text-primary/60">${product.price} <span class="text-primary/30">ARS</span></p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
