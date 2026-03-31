@@ -1,14 +1,5 @@
 ---
-const posts = [
-  { gradient: 'from-cream via-warm to-cream' },
-  { gradient: 'from-warm via-cream to-warm' },
-  { gradient: 'from-cream/90 via-warm/80 to-cream' },
-  { gradient: 'from-warm/70 via-cream to-warm/90' },
-  { gradient: 'from-cream via-cream/70 to-warm' },
-  { gradient: 'from-warm via-warm/60 to-cream' },
-];
 ---
-
 <section class="py-24 md:py-36 bg-white">
   <div class="max-w-7xl mx-auto px-6 lg:px-12">
     <!-- Section header -->
@@ -19,33 +10,14 @@ const posts = [
       </h2>
     </div>
 
-    <!-- Instagram grid -->
-    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 md:gap-4">
-      {posts.map((post) => (
-        <a
-          href="https://www.instagram.com/neutro.homedeco/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="group relative aspect-square overflow-hidden rounded-sm"
-        >
-          <div class:list={['absolute inset-0 bg-gradient-to-br transition-transform duration-700 group-hover:scale-110', post.gradient]}></div>
-          <!-- Hover overlay -->
-          <div class="absolute inset-0 bg-primary/0 group-hover:bg-primary/30 transition-all duration-500 flex items-center justify-center">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              class="w-6 h-6 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              stroke-width="1.5"
-            >
-              <rect x="2" y="2" width="20" height="20" rx="5" />
-              <circle cx="12" cy="12" r="4.5" />
-              <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" />
-            </svg>
-          </div>
-        </a>
-      ))}
+    <!-- Instagram embed -->
+    <div class="flex justify-center overflow-y-hidden">
+      <iframe
+        src="https://www.instagram.com/neutro.homedeco/embed/"
+        class="w-full max-w-[400px] h-[440px] border-0 rounded-sm overflow-y-hidden"
+        loading="lazy"
+        title="Instagram @neutro.homedeco"
+      ></iframe>
     </div>
 
     <!-- CTA -->
